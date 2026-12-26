@@ -5,6 +5,12 @@ Wire commands, responses and live state events for the `power-monitor` IoT devic
 `Response::Device` and `Event::State`). `no_std` + `alloc`, `#![forbid(unsafe_code)]`, shared by the
 ESP32-S3 firmware, phone app, server web client and device web page.
 
+## One dependency
+
+The crate re-exports the whole of `pv_iot_protocol` (identity, authentication and the base command layer) as
+`power_monitor_api::pv_iot_protocol`, so the firmware depends on this crate alone. A server or app that
+supports several device types depends on each type's crate; they share one `pv_iot_protocol`.
+
 ## Status: v1 is a draft
 
 `v1` is currently a **draft** until a device ships with it. It starts minimal so a viewer can query and
@@ -20,8 +26,8 @@ in place.
 ## Example
 
 ```rust
+use power_monitor_api::pv_iot_protocol::command::{self, Request};
 use power_monitor_api::{v1, versions};
-use pv_iot_protocol::command::{self, Request};
 
 let announced = versions(1);
 assert_eq!(announced.kind, "power-monitor");

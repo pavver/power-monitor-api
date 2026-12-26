@@ -12,6 +12,8 @@ extern crate alloc;
 pub mod v1;
 
 use alloc::string::String;
+/// The base protocol, whole: a firmware depends on this crate alone.
+pub use pv_iot_protocol;
 pub use pv_iot_protocol::command::{DecodeError, EncodeError, Validate};
 
 /// Device kind identifier announced in [`pv_iot_protocol::command::Versions::kind`].
