@@ -1,0 +1,16 @@
+[package]
+name = "power_monitor_api"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Wire commands, responses and state events for the power-monitor IoT device"
+license = "MIT"
+repository = "https://github.com/pavver/power-monitor-api"
+keywords = ["iot", "esp32", "no_std", "protocol", "postcard"]
+categories = ["embedded", "no-std"]
+exclude = [".github/", "tools/", "AGENTS.md", "CLAUDE.md", "MAP.md", "src/**/MAP.md"]
+
+[dependencies]
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+pv_iot_protocol = { git = "https://github.com/pavver/pv_iot_protocol", branch = "main", features = ["commands"] }
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
